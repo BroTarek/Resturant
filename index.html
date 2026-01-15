@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Etoile - Premium Restaurant Menu</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  </head>
+  <body class="antialiased">
+    <div id="app">
+      <!-- Top Navigation -->
+      <nav class="sticky-nav">
+        <div class="nav-content">
+          <div class="nav-left">
+            <button class="icon-btn" aria-label="Back">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" class="icon"><line x1="216" y1="128" x2="40" y2="128" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="24"></line><polyline points="112 56 40 128 112 200" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="24"></polyline></svg>
+            </button>
+          </div>
+          <div class="nav-center">
+            <div class="search-bar">
+              <input type="text" placeholder="Search dish..." class="search-input">
+              <div class="search-icon-bg">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" class="icon"><circle cx="112" cy="112" r="80" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="24"></circle><line x1="168.57" y1="168.57" x2="224" y2="224" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="24"></line></svg>
+              </div>
+            </div>
+          </div>
+          <div class="nav-right">
+            <button class="icon-btn" aria-label="Menu">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" class="icon"><path d="M45.15,230.11A8,8,0,0,1,32,224V64a8,8,0,0,1,8-8H216a8,8,0,0,1,8,8V192a8,8,0,0,1-8,8H80Z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="24"></path><line x1="96" y1="108" x2="160" y2="108" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="24"></line><line x1="96" y1="148" x2="160" y2="148" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="24"></line></svg>
+            </button>
+            <div class="lang-selector">
+              <button class="icon-btn" aria-label="Language">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" class="icon"><circle cx="128" cy="128" r="96" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="24"></circle><path d="M168,128c0,64-40,96-40,96s-40-32-40-96,40-96,40-96S168,64,168,128Z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="24"></path><line x1="37.46" y1="96" x2="218.54" y2="96" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="24"></line><line x1="37.46" y1="160" x2="218.54" y2="160" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="24"></line></svg>
+              </button>
+              <select class="hidden-select">
+                <option value="en" selected>English</option>
+                <option value="ar">Arabic</option>
+              </select>
+            </div>
+            <button class="icon-btn" aria-label="Info">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" class="icon"><circle cx="124" cy="84" r="16" fill="currentColor"></circle><circle cx="128" cy="128" r="96" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="24"></circle><path d="M120,124a8,8,0,0,1,8,8v36a8,8,0,0,0,8,8" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="24"></path></svg>
+            </button>
+          </div>
+        </div>
+      </nav>
+
+      <!-- Banner -->
+      <header class="hero-banner">
+        <div class="banner-wrapper">
+          <img src="https://apetitomenu.fra1.cdn.digitaloceanspaces.com/prod/media/e3b0faf8-9278-46af-8322-8d6a70526a7c/conversions/blob-banner_optimized.jpg" alt="Special Banner" class="banner-img">
+          <div class="banner-blur"></div>
+        </div>
+      </header>
+
+      <!-- Category Navigation (Sticky) -->
+      <div class="category-nav-wrapper">
+        <div class="category-nav">
+          <button class="menu-trigger" aria-label="Open sidebar">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" class="icon"><line x1="40" y1="128" x2="216" y2="128" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="24"></line><line x1="40" y1="64" x2="216" y2="64" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="24"></line><line x1="40" y1="192" x2="216" y2="192" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="24"></line></svg>
+          </button>
+          <div class="categories-list scrollbar-none">
+            <!-- Dynamically populated by index.js -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Content -->
+      <main class="content">
+        <div class="disclaimer">
+          <p>All Prices include tax and 12% service is added</p>
+        </div>
+
+        <!-- Food Sections -->
+        <div id="sections-container">
+          <!-- Dynamically populated by index.js or static sections for Observer -->
+          <section id="breakfast" class="menu-section">
+            <div class="section-header">
+              <h2>Breakfast</h2>
+              <p class="section-desc">Products may contain one or more allergens.</p>
+            </div>
+            <div class="items-grid">
+              <div class="food-card">
+                <div class="card-img-wrapper">
+                  <img src="https://apetitomenu.fra1.cdn.digitaloceanspaces.com/prod/media/7ee0c5a9-3ec1-42e9-8514-cd01ae635498/conversions/blob-thumbnail.jpg" alt="pastrami Eggs" class="food-img">
+                </div>
+                <div class="card-info">
+                  <h3>pastrami Eggs</h3>
+                  <p class="description line-clamp-2">Served with an appetizer plate, Etoile bread, and your choice of Turkish coffee or tea.</p>
+                  <div class="price-row">
+                    <span class="price">EGP 162</span>
+                  </div>
+                </div>
+              </div>
+              <!-- More items logic here... -->
+            </div>
+          </section>
+
+          <section id="roll-pie" class="menu-section">
+            <div class="section-header">
+              <h2>Roll pie</h2>
+              <p class="section-desc">Products may contain one or more allergens.</p>
+            </div>
+            <div class="items-grid">
+              <div class="food-card">
+                <div class="card-img-wrapper">
+                  <img src="https://apetitomenu.fra1.cdn.digitaloceanspaces.com/prod/media/d3c678cf-85e3-4ad6-afc1-ac0b086f00bc/conversions/blob-thumbnail.jpg" alt="Sausage roll" class="food-img">
+                </div>
+                <div class="card-info">
+                  <h3>Sausage roll</h3>
+                  <p class="description line-clamp-2">Oriental pie dough - Oriental sausage - cheese mix - mixed vegetables - green olives</p>
+                  <div class="price-row">
+                    <span class="price">EGP 67.50</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section id="bakeries" class="menu-section">
+            <div class="section-header">
+              <h2>Bakeries</h2>
+              <p class="section-desc">Products may contain one or more allergens.</p>
+            </div>
+            <div class="items-grid">
+              <div class="food-card">
+                <div class="card-img-wrapper">
+                  <img src="https://apetitomenu.fra1.cdn.digitaloceanspaces.com/prod/media/ee756df3-5efe-4d2b-917e-cac3a3294fc5/conversions/blob-thumbnail.jpg" alt="Plain Croissant" class="food-img">
+                </div>
+                <div class="card-info">
+                  <h3>Plain Croissant</h3>
+                  <div class="price-row">
+                    <span class="price">EGP 36</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section id="appetizers" class="menu-section">
+            <div class="section-header">
+              <h2>Appetizers</h2>
+              <p class="section-desc">Fresh and tasty starters.</p>
+            </div>
+            <div class="items-grid">
+              <div class="food-card">
+                <div class="card-img-wrapper">
+                  <img src="https://apetitomenu.fra1.cdn.digitaloceanspaces.com/prod/media/ed7bb403-a79d-4e5f-9cf6-966a3339952e/conversions/kb-strybs-koktyl-thumbnail.jpg" alt="Cocktail Strips Cup" class="food-img">
+                </div>
+                <div class="card-info">
+                  <h3>Cocktail Strips Cup</h3>
+                  <p class="description">Marinated strips - crinkle cut potatoes - capsicum - cocktail sauce</p>
+                  <div class="price-row">
+                    <span class="price">EGP 63</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+          
+          <section id="salads" class="menu-section">
+            <div class="section-header">
+              <h2>Salads</h2>
+              <p class="section-desc">Fresh garden salads.</p>
+            </div>
+            <div class="items-grid">
+              <div class="food-card">
+                <div class="card-img-wrapper">
+                  <img src="https://apetitomenu.fra1.cdn.digitaloceanspaces.com/prod/media/9813ae86-d689-4750-a503-f7a7f2ab92be/conversions/blob-thumbnail.jpg" alt="green salad" class="food-img">
+                </div>
+                <div class="card-info">
+                  <h3>green salad</h3>
+                  <div class="price-row">
+                    <span class="price">EGP 40.50</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+
+      <!-- Overlay for sidebar -->
+      <div class="overlay hidden"></div>
+    </div>
+
+    <script src="index.js"></script>
+  </body>
+</html>
